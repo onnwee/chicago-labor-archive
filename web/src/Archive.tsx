@@ -201,7 +201,10 @@ export default function Archive({ brand }: { brand: Brand }) {
       </>}
     </section>
     {selection && <SelectedItem key={`${selection.item.id}:${selection.representation.id}:${opens}`} selection={selection} collection={collection} onClose={close} readerPage={state.readerPage} onReaderPage={page => update({ readerPage: page })} />}
-    <section id="archive-about" className="archive-about"><h2>A regional record, in its own words.</h2><p>Periodicals and documents published in Chicago, its suburbs and the Calumet region in northwest Indiana. Original dates and source information stay with each document. Catalog search covers titles and descriptions; text search is available inside a document when its text has been indexed.</p></section>
-    <footer><span>{brand.title}</span><span>Source metadata retained · Access reviewed per collection</span><a href="https://subcult.tv/support">Support SUBCULT’s archive software</a></footer>
+    <section id="archive-about" className="archive-about"><h2>A regional record, in its own words.</h2><p>Periodicals and documents published in Chicago, its suburbs and the Calumet region in northwest Indiana. Original dates and source information stay with each document. Catalog search covers titles and descriptions; text search is available inside a document when its text has been indexed.</p>
+      <h2>Rights, corrections and support</h2><div><p>This is an independent archive. The scans come from the <a href="https://www.marxists.org/">Marxists Internet Archive</a>, which doesn’t run or endorse this site. Rights in each document stay with its publisher or author. Some may still be in copyright, and this archive grants no license to reuse them.</p>
+        <p>For a correction or removal, use the <a href="https://subcult.tv/contact">SUBCULT contact page</a> and include the document link and the details of your request.</p>
+        <p>SUBCULT builds and hosts this archive. You can <a href="https://www.patreon.com/subcult">support SUBCULT on Patreon</a>. That money goes to SUBCULT, not to the publishers, and reading is free either way.</p></div></section>
+    <footer><span>{brand.title}</span><span>Source metadata retained · Access reviewed per collection</span><a href="https://subcult.tv/contact">Corrections and removals</a><a href="https://subcult.tv">A SUBCULT project</a><a href="https://www.patreon.com/subcult">Support SUBCULT on Patreon</a></footer>
   </main>;
 }

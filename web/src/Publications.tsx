@@ -54,6 +54,6 @@ export default function Publications({ brand }: { brand: Brand }) {
         </li>;
       })}
     </ul>
-    <footer><span>{brand.title}</span><span>Source metadata retained · Access reviewed per collection</span><a href="https://subcult.tv/support">Support SUBCULT’s archive software</a></footer>
+    <footer><span>{brand.title}</span><span>Source metadata retained · Access reviewed per collection</span><a href="https://subcult.tv/contact">Corrections and removals</a><a href="https://subcult.tv">A SUBCULT project</a><a href="https://www.patreon.com/subcult">Support SUBCULT on Patreon</a></footer>
   </main>;
 }
