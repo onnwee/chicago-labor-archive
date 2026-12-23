@@ -10,9 +10,9 @@ For every OCR receipt with status "ok" (from ocr_scans.py), writes:
   ocr/<sha256>.ocr.txt           the OCR text, copied for the media root
   attach.tsv                     `<source id>\t<item id>` in processing order
   ocr-recovery.json              receipt binding the original recovery receipt
-                                 and every OCR text kept on Kvant
+                                 and every OCR text kept on the development host
 
-    build_ocr_attach.py --import DIR --ocr DIR --output DIR
+    build_ocr_attach.py --import DIR --ocr DIR --output DIR --retained-host HOST --retained-root DIR
 
 The original PDF stays the reading edition; the OCR text only feeds search.
 """
@@ -36,7 +36,8 @@ def main() -> int:
     parser.add_argument("--import", dest="inputs", required=True, type=Path)
     parser.add_argument("--ocr", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--retained-root", default="/mnt/data2/Archives/chicago-labor-archive-derivatives/ocr")
+    parser.add_argument("--retained-host", required=True, help="host holding the retained OCR texts")
+    parser.add_argument("--retained-root", required=True, help="directory holding the retained OCR texts")
     args = parser.parse_args()
     if args.output.exists():
         sys.exit(f"refusing to overwrite {args.output}")
@@ -58,7 +59,7 @@ def main() -> int:
     for sub in ("sources", "rebind", "ocr"):
         (args.output / sub).mkdir(parents=True)
     ocr_recovery = {"originals_recovery_sha256": hashlib.sha256(recovery_raw).hexdigest(),
-                    "retained_host": "kvant", "retained_root": args.retained_root, "files": []}
+                    "retained_host": args.retained_host, "retained_root": args.retained_root, "files": []}
     plans = []
     for receipt in receipts:
         item_id = receipt["item"]

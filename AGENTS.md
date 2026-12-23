@@ -15,6 +15,6 @@ the interface, import inputs and deployment configuration.
   candidates are published; issue-level and outside-region titles stay out until
   an editor records the decision.
 - Runtime data, credentials, media and generated inputs stay outside Git.
-  Originals are never modified or deleted; the independent copy stays on Kvant.
+  Originals are never modified or deleted; the independent copy stays on the development host.
 - Public deployment to cla.subcult.tv was authorized by the owner on 2026-11-06.
   See `docs/operations.md` before changing the running deployment.

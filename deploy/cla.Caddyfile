@@ -1,4 +1,4 @@
-# Almaz edge site for the Chicago Labor Archive (Cloudflare terminates TLS).
+# Production-server edge site for the Chicago Labor Archive (Cloudflare terminates TLS).
 http://cla.subcult.tv {
   reverse_proxy chicago-labor-archive-web:8080
   header {

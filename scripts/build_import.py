@@ -10,7 +10,7 @@ each acquired PDF of a selected local publication:
 
 plus `items.tsv` (import order), `files.txt` (rsync --files-from list relative
 to the MIA root) and `recovery.json`, the receipt whose SHA-256 binds every
-local manifest to the independently retained originals on Kvant.
+local manifest to the independently retained originals on the development host.
 
 Selection follows the starter register in the engine's plan 0011: only titles
 whose source introductions identify a Chicago imprint are published. Titles that
@@ -140,7 +140,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--mia", required=True, type=Path, help="MIA acquisition root (read only)")
     parser.add_argument("--output", required=True, type=Path, help="new output directory")
-    parser.add_argument("--retained-host", default="kvant", help="host holding the independent originals")
+    parser.add_argument("--retained-host", required=True, help="host holding the independent originals")
     parser.add_argument("--verify-hashes", action="store_true", help="re-hash every selected original")
     args = parser.parse_args()
     if args.output.exists():

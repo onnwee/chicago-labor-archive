@@ -12,7 +12,7 @@ the job can be stopped and resumed.
 Containers run inside the systemd slice `cla-ocr.slice` (see docs/operations.md),
 which caps all OCR together at 14 GB of memory and six cores with the lowest CPU
 and disk priority. On November 6, 2026 sixteen unbounded workers exhausted
-Kvant's memory and forced a reboot; do not raise the limits without that slice.
+the development host's memory and forced a reboot; do not raise the limits without that slice.
 
 `--list` holds `<item id>\t<page count>` lines from the deployed print index.
 """
