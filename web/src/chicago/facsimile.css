@@ -238,3 +238,6 @@
 .publication-facts { display:flex; flex-wrap:wrap; gap:4px 12px; margin:6px 0 0; font-size:.875rem; color:var(--muted); }
 .chicago-header nav a[aria-current='page'] { font-weight:700; text-decoration-thickness:2px; }
 .archive-about div p + p { margin-top: 12px; }
+.donate-links { display:flex; flex-wrap:wrap; gap:12px; }
+.facsimile-archive .donate-links a { display:flex; align-items:center; min-height:44px; padding:8px 16px; border:1px solid var(--border); color:var(--ink); font-weight:700; text-decoration:none; }
+.facsimile-archive .donate-links a:hover { background:var(--surface); }
